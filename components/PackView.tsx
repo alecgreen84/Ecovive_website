@@ -49,7 +49,7 @@ export function PackView() {
           <a className="button plain" href={`https://wa.me/?text=${encodeURIComponent(list)}`} target="_blank" rel="noreferrer">Send this list on WhatsApp</a>
         </section>
       </div>
-      <section className="cloth total">
+      <section className="paper total">
         <div>
           <h2>{rand(goods + DELIVERY)} in total</h2>
           <p>That is about {rand(Math.round((goods + DELIVERY) / servings))} a serving for {servings} {servings === 1 ? "serving" : "servings"}, with delivery. Sample prices.</p>

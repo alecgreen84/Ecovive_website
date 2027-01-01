@@ -8,7 +8,7 @@ export function Header() {
     <header className="top">
       <p className="notice">Preview with sample recipes and sample prices. Orders are not open yet.</p>
       <div className="bar">
-        <Link className="logo" href="/">Ecovive</Link>
+        <Link className="logo" href="/"><img src="/brand/logo.png" alt="Ecovive home" width="605" height="383" /></Link>
         <nav aria-label="Main">
           <Link href="/#recipes">Recipes</Link>
           <Link href="/#how">How it works</Link>
@@ -22,8 +22,8 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="band foot">
-      <p className="logo">Ecovive</p>
-      <p>Good food for the whole family, at a price that works.</p>
+      <img src="/brand/logo.png" alt="Ecovive" width="605" height="383" />
+      <p>Sourced responsibly</p>
     </footer>
   );
 }
