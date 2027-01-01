@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "@fontsource-variable/gabarito";
-import "@fontsource-variable/atkinson-hyperlegible-next";
+import "@fontsource-variable/cabin";
 import "./globals.css";
 import { Footer, Header } from "@/components/Header";
 

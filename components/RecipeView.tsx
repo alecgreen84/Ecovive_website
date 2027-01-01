@@ -18,7 +18,7 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
 
   return (
     <main>
-      <section className="cloth recipehead">
+      <section className="paper recipehead">
         <div>
           <p><Link href="/#recipes">All recipes</Link></p>
           <h1>{recipe.name}</h1>
