@@ -22,7 +22,7 @@ export function LunchboxView() {
   const empty = !entries(box).length;
   const child = { age, sex };
   const rules = { age, nutFree };
-  const who = `${[8, 11, 18].includes(age) ? "an" : "a"} ${age}-year-old${age >= SEX_MATTERS_FROM ? ` ${sex}` : ""}`;
+  const who = `${[8, 11, 18].includes(age) ? "an" : "a"} ${age}-year-old ${sex}`;
   const shopping = shoppingList(week);
 
   useEffect(() => { if (checked) checkHeading.current?.focus(); }, [checked]);
@@ -70,15 +70,14 @@ export function LunchboxView() {
               {ages.map((a) => <option key={a} value={a}>{a} years</option>)}
             </select>
           </label>
-          {age >= SEX_MATTERS_FROM && (
-            <label>Needs for
-              <select value={sex} onChange={(e) => changeChild({ sex: e.target.value === "boy" ? "boy" : "girl" })}>
-                <option value="girl">A girl</option>
-                <option value="boy">A boy</option>
-              </select>
-            </label>
-          )}
+          <label>Needs for
+            <select value={sex} aria-describedby={age < SEX_MATTERS_FROM ? "same" : undefined} onChange={(e) => changeChild({ sex: e.target.value === "boy" ? "boy" : "girl" })}>
+              <option value="girl">A girl</option>
+              <option value="boy">A boy</option>
+            </select>
+          </label>
           <label className="tick"><input type="checkbox" checked={nutFree} onChange={(e) => changeChild({ nutFree: e.target.checked })} /> Nut-free school</label>
+          {age < SEX_MATTERS_FROM && <p id="same">We use the same targets for girls and boys until age {SEX_MATTERS_FROM}.</p>}
         </form>
       </section>
 
