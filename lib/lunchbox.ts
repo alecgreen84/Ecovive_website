@@ -4,12 +4,15 @@ import { amountIn, entries, readings, type Band, type Box, type Child, type Read
 /* ---------- The box and how food is laid out in it ---------- */
 
 export const BOX = { w: 660, h: 456 };
+/** The box with the drinks standing next to it. */
+export const PICTURE_WIDTH = 812;
 export const sections: Record<SectionId, { name: string; x: number; y: number; w: number; h: number }> = {
   main: { name: "Mains", x: 24, y: 24, w: 348, h: 214 },
   fruit: { name: "Fruit", x: 386, y: 24, w: 250, h: 214 },
   veg: { name: "Veg", x: 24, y: 252, w: 200, h: 180 },
   snack: { name: "Snacks", x: 238, y: 252, w: 232, h: 180 },
   dairy: { name: "Dairy", x: 484, y: 252, w: 152, h: 180 },
+  drink: { name: "Drinks", x: 674, y: 4, w: 138, h: 440 },
 };
 export const sectionIds = Object.keys(sections) as SectionId[];
 
@@ -41,7 +44,7 @@ function layoutSection(box: Box, section: SectionId): Placed[] | null {
       let x = area.x + (area.w - row.w) / 2;
       const placed = row.items.map(({ id, key, i }) => {
         const w = foods[id].size[0] * scale;
-        const p = { key, id, x: x + w / 2, y: y + row.h / 2, scale, tilt: ((i * 37) % 15) - 7 };
+        const p = { key, id, x: x + w / 2, y: y + row.h / 2, scale, tilt: section === "drink" ? 0 : ((i * 37) % 15) - 7 };
         x += w + GAP;
         return p;
       });
@@ -92,11 +95,11 @@ export const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 /** Amounts are for ages 4 to 8, 9 to 13 and 14 to 18. */
 export interface Idea { name: string; items: Partial<Record<FoodId, [number, number, number]>> }
 export const ideas: Idea[] = [
-  { name: "Egg and cheese", items: { eggs: [1, 2, 2], cheese: [1, 1, 1], carrots: [1, 1, 1], cucumber: [1, 1, 1], cherryTomatoes: [2, 3, 3], strawberries: [4, 5, 5], wholeGrainCracker: [3, 4, 4], yoghurt: [1, 1, 1] } },
-  { name: "Meatball bites", items: { beefBalls: [2, 2, 3], cheese: [0, 1, 1], cucumber: [1, 1, 1], carrots: [1, 1, 1], cherryTomatoes: [2, 3, 3], grapes: [10, 10, 10], blueberries: [8, 8, 8], wholeGrainCracker: [3, 4, 4], yoghurt: [1, 1, 1] } },
-  { name: "Ham and apple", items: { ham: [1, 1, 1], eggs: [1, 1, 2], cheese: [0, 1, 1], carrots: [1, 1, 1], cucumber: [1, 1, 1], cherryTomatoes: [2, 3, 3], apple: [1, 1, 1], strawberries: [2, 3, 3], wholeGrainCracker: [2, 2, 3], proteinBrownie: [0, 1, 1], yoghurt: [1, 1, 1] } },
-  { name: "Chicken and banana", items: { chickenBalls: [2, 3, 4], cheese: [0, 1, 1], cucumber: [1, 1, 1], carrots: [1, 1, 1], banana: [1, 1, 1], strawberries: [2, 3, 3], wholeGrainCracker: [0, 1, 2], proteinBrownie: [1, 1, 1], yoghurt: [1, 1, 1] } },
-  { name: "Friday mini pie", items: { pie: [1, 1, 1], eggs: [0, 0, 1], cheese: [1, 1, 1], carrots: [1, 1, 1], cherryTomatoes: [3, 4, 4], strawberries: [3, 4, 4], blueberries: [16, 16, 16], wholeGrainCracker: [2, 2, 2], proteinBrownie: [0, 1, 1], yoghurt: [1, 1, 1] } },
+  { name: "Egg and cheese", items: { eggs: [1, 2, 2], cheese: [1, 1, 1], carrots: [1, 1, 1], cucumber: [1, 1, 1], cherryTomatoes: [2, 3, 3], strawberries: [4, 5, 5], wholeGrainCracker: [3, 4, 4], yoghurt: [1, 1, 1], water250: [1, 0, 0], water500: [0, 1, 1] } },
+  { name: "Meatball bites", items: { beefBalls: [2, 2, 3], cheese: [0, 1, 1], cucumber: [1, 1, 1], carrots: [1, 1, 1], cherryTomatoes: [2, 3, 3], grapes: [10, 10, 10], blueberries: [8, 8, 8], wholeGrainCracker: [3, 3, 4], yoghurt: [1, 1, 1], water250: [1, 0, 0], water500: [0, 1, 1] } },
+  { name: "Ham and apple", items: { ham: [1, 1, 1], eggs: [1, 1, 2], cheese: [0, 1, 1], carrots: [1, 1, 1], cucumber: [1, 1, 1], cherryTomatoes: [2, 3, 3], apple: [1, 1, 1], strawberries: [2, 3, 3], wholeGrainCracker: [2, 2, 3], proteinBrownie: [0, 1, 1], yoghurt: [1, 1, 1], water250: [1, 0, 0], water500: [0, 1, 1] } },
+  { name: "Chicken and banana", items: { chickenBalls: [2, 3, 4], cheese: [0, 1, 1], cucumber: [1, 1, 1], carrots: [1, 1, 1], banana: [1, 1, 1], strawberries: [2, 3, 3], wholeGrainCracker: [0, 1, 2], proteinBrownie: [1, 1, 1], yoghurt: [1, 1, 1], water250: [1, 0, 0], water500: [0, 1, 1] } },
+  { name: "Friday mini pie", items: { pie: [1, 1, 1], eggs: [0, 0, 1], cheese: [1, 1, 1], carrots: [1, 1, 1], cherryTomatoes: [3, 4, 4], strawberries: [3, 4, 4], blueberries: [16, 16, 16], wholeGrainCracker: [2, 2, 2], proteinBrownie: [0, 1, 1], yoghurt: [1, 1, 1], water250: [1, 0, 0], water500: [0, 1, 1] } },
 ];
 
 export const ideaBox = (idea: Idea, band: Band): Box =>
@@ -111,12 +114,12 @@ export const coloursIn = (box: Box) => colours.filter((c) => entries(box).some((
 
 export interface Swap { id: FoodId; helps: Reading[] }
 
-/** Single additions that close the most gaps without putting anything over. */
+/** Single foods that close the most gaps without putting anything over. Drinks are left to the family, as water is the better habit. */
 export function suggestAdditions(box: Box, child: Child, nutFree: boolean, limit = 3): Swap[] {
   const now = readings(box, child);
   const short = now.filter((r) => r.state === "short");
   return foodIds
-    .filter((id) => allowed(id, { age: child.age, nutFree }))
+    .filter((id) => foods[id].section !== "drink" && allowed(id, { age: child.age, nutFree }))
     .flatMap((id) => {
       const next = add(box, id);
       if (!next) return [];

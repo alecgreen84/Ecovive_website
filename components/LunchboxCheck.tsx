@@ -31,6 +31,8 @@ export function LunchboxCheck({ box, child, nutFree, onAdd, onRemove }: {
         {over.length > 0 && ` It is over on ${names(over)}.`}
       </p>
       {missing.length > 0 && <p>There is no {missing.join(" or ")} in the box yet.</p>}
+      {!has("drink") && <p>There is no drink yet. Water is the best one for every day.</p>}
+      {box.fruitJuice && <p>Juice is best as a now-and-then drink. Even 100% juice has about as much sugar as a fizzy drink, so water suits most days.</p>}
       {additions.length > 0 && (
         <>
           <h3>Worth adding</h3>
@@ -52,7 +54,7 @@ export function LunchboxCheck({ box, child, nutFree, onAdd, onRemove }: {
             {removals.map(({ id, helps }) => (
               <li key={id}>
                 <FoodIcon id={id} />
-                <p><b>{foods[id].name}</b>Adds the most {names(helps)}</p>
+                <p><b>{foods[id].name}</b>Brings the most {names(helps)}</p>
                 <button type="button" className="small" onClick={() => onRemove(id)}>Take out {oneTap(id)}<span className="sr"> of {foods[id].name}</span></button>
               </li>
             ))}

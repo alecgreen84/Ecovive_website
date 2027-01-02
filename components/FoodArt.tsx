@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { foods, type FoodId } from "@/lib/foods";
 
-/** One unit of each food, drawn from above and centred on 0,0. Sizes match `size` in lib/foods.ts. */
+/** One unit of each food, drawn from above (drinks from the front) and centred on 0,0. Sizes match `size` in lib/foods.ts. */
 
 const crumbs = (spots: [number, number][], fill: string, r = 2.4) =>
   spots.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={r} fill={fill} />);
@@ -39,6 +39,21 @@ const eggHalf = (x: number, turn: number) => (
     <path d="M-7 1 Q-4 -4 2 -4" stroke="#fbdc85" strokeWidth="3.4" strokeLinecap="round" fill="none" />
   </g>
 );
+
+const bottle = (w: number, h: number) => {
+  const r = w / 2, top = -h / 2, neck = w * 0.2, shoulder = top + h * 0.3;
+  const outline = `M${-neck} ${top + 16} H${neck} V${top + 26} Q${r} ${top + 34} ${r} ${shoulder} V${h / 2 - 10} Q${r} ${h / 2} ${r - 10} ${h / 2} H${10 - r} Q${-r} ${h / 2} ${-r} ${h / 2 - 10} V${shoulder} Q${-r} ${top + 34} ${-neck} ${top + 26}Z`;
+  return (
+    <>
+      <path d={outline} fill="#cfe8f3" stroke="#7fb4cc" strokeWidth="3" strokeLinejoin="round" />
+      <path d={`M${4 - r} ${shoulder + 4} H${r - 4} V${h / 2 - 10} Q${r - 4} ${h / 2 - 4} ${r - 10} ${h / 2 - 4} H${10 - r} Q${4 - r} ${h / 2 - 4} ${4 - r} ${h / 2 - 10}Z`} fill="#a5d4e8" />
+      <rect x={2 - r} y={h * 0.02} width={w - 4} height={h * 0.24} fill="#fff" />
+      <path d={`M0 ${h * 0.05} C${h * 0.06} ${h * 0.12} ${h * 0.055} ${h * 0.22} 0 ${h * 0.22} C${-h * 0.055} ${h * 0.22} ${-h * 0.06} ${h * 0.12} 0 ${h * 0.05}Z`} fill="#3d8fb5" />
+      <path d={`M${9 - r} ${shoulder + 12} V${-h * 0.03} M${9 - r} ${h * 0.31} V${h * 0.41}`} stroke="#eef8fc" strokeWidth="4" strokeLinecap="round" />
+      <rect x={-neck - 3} y={top} width={neck * 2 + 6} height="17" rx="4" fill="#4d7239" />
+    </>
+  );
+};
 
 const art: Record<FoodId, ReactNode> = {
   ham: (
@@ -229,6 +244,21 @@ const art: Record<FoodId, ReactNode> = {
       <rect x="-20" y="-19" width="40" height="40" rx="6" fill="#d9981b" />
       <rect x="-20" y="-20" width="40" height="34" rx="6" fill="#f8cb4b" />
       <circle cx="-8" cy="-7" r="4" fill="#e3ac2c" /><circle cx="8" cy="3" r="5" fill="#e3ac2c" /><circle cx="9" cy="-12" r="2.6" fill="#e3ac2c" />
+    </>
+  ),
+  water250: bottle(54, 162),
+  water500: bottle(68, 222),
+  fruitJuice: (
+    <>
+      <path d="M12 -46 V-64 L28 -68" stroke="#4d7239" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M-36 -40 L-26 -52 H36 L26 -40Z" fill="#f9d58a" />
+      <path d="M26 -40 L36 -52 V58 L26 69Z" fill="#c9741c" />
+      <rect x="-36" y="-40" width="62" height="109" rx="3" fill="#ef9a35" />
+      <rect x="-36" y="36" width="62" height="20" fill="#fff6e2" />
+      <text x="-5" y="51" textAnchor="middle" style={{ font: "700 14px var(--font)", fill: "#7a4210" }}>100%</text>
+      <circle cx="-5" cy="-2" r="23" fill="#fff6e2" />
+      <circle cx="-5" cy="-2" r="19" fill="#f7b548" />
+      {Array.from({ length: 8 }, (_, i) => <path key={i} d="M-5 -2 V-19" stroke="#fff6e2" strokeWidth="2.4" transform={`rotate(${i * 45} -5 -2)`} />)}
     </>
   ),
 };

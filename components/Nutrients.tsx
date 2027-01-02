@@ -82,7 +82,7 @@ export function DailyNeeds({ child, who }: { child: Child; who: string }) {
       <p>
         These are recommended daily allowances, or adequate intakes where no allowance is set, from the{" "}
         <a href="https://nap.nationalacademies.org/read/25353/chapter/28" target="_blank" rel="noreferrer">National Academies</a>. Energy is for a moderately active child.
-        Limits for added sugar and saturated fat follow the <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noreferrer">World Health Organization</a>.
+        Sugar in fruit juice counts like added sugar, but sugar in whole fruit does not. Those limits, and the one for saturated fat, follow the <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noreferrer">World Health Organization</a>.
         Vitamin D is left out because these foods hold very little of it.
       </p>
     </details>

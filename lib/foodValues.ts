@@ -6,7 +6,9 @@
  *   droewors         energy, protein, fats and sodium from a Protea Foods label; minerals from beef jerky
  *   proteinBrownie   worked out from a sample recipe (egg, oats, yoghurt, whey, cocoa)
  *   dateBalls        worked out from a sample recipe (dates, almonds, oats, cocoa)
- *   addedSugar       not in the USDA table, so estimated from total sugar
+ *   addedSugar       not in the USDA table, so estimated from total sugar. All the sugar in juice counts,
+ *                    as in the World Health Organization's "free sugars"
+ *   fruitJuice       plain apple juice, the usual base of a 100% blend, with no vitamin C added
  * Replace these with the supplier's label values when they are known.
  */
 export const columns = [
@@ -58,4 +60,7 @@ export const per100g = {
   walnuts: [2736, 15.2, 65.2, 6.13, 13.7, 6.7, 0, 2, 98, 2.91, 3.09, 158, 441, 1, 1.3, 98, 0],
   pecans: [2891, 9.17, 72, 6.18, 13.9, 9.6, 0, 0, 70, 2.53, 4.53, 121, 410, 3, 1.1, 22, 0],
   almonds: [2423, 21.1, 49.9, 3.8, 21.6, 12.5, 0, 1, 269, 3.71, 3.12, 270, 733, 0, 0, 44, 0],
+  fruitJuice: [192, 0.1, 0.13, 0.022, 11.3, 0.2, 9.62, 4, 8, 0.12, 0.02, 5, 101, 0, 0.9, 0, 0],
+  water250: [0, 0, 0, 0, 0, 0, 0, 2, 10, 0, 0, 2, 0, 0, 0, 0, 0],
+  water500: [0, 0, 0, 0, 0, 0, 0, 2, 10, 0, 0, 2, 0, 0, 0, 0, 0],
 } satisfies Record<string, number[]>;

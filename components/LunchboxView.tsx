@@ -29,7 +29,7 @@ export function LunchboxView() {
 
   function putIn(id: FoodId) {
     const next = add(box, id);
-    if (!next) return setMessage(`The ${sections[foods[id].section].name.toLowerCase()} section is full. Tap something in the box to take it out first.`);
+    if (!next) return setMessage(`The ${sections[foods[id].section].name.toLowerCase()} section is full. Tap something in the picture to take it out first.`);
     setBox(next);
     setMessage(`${foods[id].name}: ${oneTap(id)} added.`);
   }

@@ -8,7 +8,7 @@ import { columns, per100g } from "./foodValues";
  *   https://nap.nationalacademies.org/read/25353/chapter/28
  * Energy: Estimated Calorie Needs per Day, moderately active, US Dietary Guidelines.
  * Fat (25 to 35% of energy) and the tops of the protein (30%) and carbohydrate (65%) ranges: DRI ranges for ages 4 to 18.
- * Added sugar and saturated fat, each under 10% of energy: WHO and US Dietary Guidelines.
+ * Added sugar and saturated fat, each under 10% of energy: WHO and US Dietary Guidelines. Juice sugar counts as added, as WHO advises.
  */
 export type Sex = "girl" | "boy";
 export interface Child { age: number; sex: Sex }
@@ -45,7 +45,7 @@ export const nutrients: Nutrient[] = [
   { id: "vitC", name: "Vitamin C", unit: "mg", group: "micro", digits: 0 },
   { id: "folate", name: "Folate", unit: "µg", group: "micro", digits: 0 },
   { id: "b12", name: "Vitamin B12", unit: "µg", group: "micro", digits: 1 },
-  { id: "addedSugar", name: "Added sugar", unit: "g", group: "limit", digits: 0 },
+  { id: "addedSugar", name: "Added or juice sugar", unit: "g", group: "limit", digits: 0 },
   { id: "sodium", name: "Salt (sodium)", unit: "mg", group: "limit", digits: 0 },
   { id: "satFat", name: "Saturated fat", unit: "g", group: "limit", digits: 0 },
 ];
