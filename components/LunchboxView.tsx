@@ -1,7 +1,9 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { foodIds, foods, oneTap, type FoodId, type SectionId } from "@/lib/foods";
 import { DAYS, NUTS_FROM_AGE, add, allowed, ideaBox, ideas, remove, sectionIds, sections, shoppingList } from "@/lib/lunchbox";
+import { setCartDays } from "@/lib/checkoutStore";
 import { setBox, setChild, setDay, setWeek, useLunchbox } from "@/lib/lunchboxStore";
 import { MAX_AGE, MIN_AGE, SEX_MATTERS_FROM, bandOf, entries, type Box } from "@/lib/nutrition";
 import { FoodIcon } from "./FoodArt";
@@ -23,6 +25,7 @@ export function LunchboxView() {
   const child = { age, sex };
   const rules = { age, nutFree };
   const who = `${[8, 11, 18].includes(age) ? "an" : "a"} ${age}-year-old ${sex}`;
+  const started = DAYS.map((_, i) => i).filter((i) => entries(week[i]).length > 0);
   const shopping = shoppingList(week);
 
   useEffect(() => { if (checked) checkHeading.current?.focus(); }, [checked]);
@@ -126,6 +129,16 @@ export function LunchboxView() {
             <button type="button" className="button" disabled={empty} onClick={() => { setChecked(true); checkHeading.current?.focus(); }}>Check this lunchbox</button>
             {!empty && <button type="button" className="quiet" onClick={() => { setBox({}); setChecked(false); setMessage(`${DAYS[day]}’s box is empty again.`); }}>Empty the box</button>}
           </div>
+          {started.length > 0 && (
+            <section className="order">
+              <h2>Happy with it?</h2>
+              <p>Check out one day, or every box you have built this week.</p>
+              <div>
+                {!empty && <Link className={started.length > 1 ? "button plain" : "button"} href="/checkout" onClick={() => setCartDays([day])}>Check out {DAYS[day]}&rsquo;s box</Link>}
+                {(started.length > 1 || empty) && <Link className="button" href="/checkout" onClick={() => setCartDays(started)}>{started.length === 1 ? `Check out ${DAYS[started[0]]}’s box` : started.length === DAYS.length ? "Check out the whole week" : `Check out all ${started.length} boxes`}</Link>}
+              </div>
+            </section>
+          )}
           {checked && !empty && (
             <section className="check">
               <h2 ref={checkHeading} tabIndex={-1}>How {DAYS[day]}&rsquo;s box looks</h2>

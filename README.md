@@ -2,7 +2,7 @@
 
 Free family recipes, with a pack of dry ingredients scaled to the number of people eating.
 
-This is a preview. Recipes and prices are samples, and there is no checkout.
+This is a preview. Recipes and prices are samples, and the lunchbox checkout stops before payment. It does not save or send anyone's details.
 
 ```
 npm install
@@ -19,5 +19,9 @@ npm run build
 - `lib/foodValues.ts`: nutrients per 100 g, with sources
 - `lib/nutrition.ts`: daily needs by age, and how a box compares with one school lunch (a third of the day)
 - `lib/lunchbox.ts`: how food fits in the box, the five week ideas, and the advice after a check
+- `lib/delivery.ts`: delivery settings (days of notice, delivery days, time slots), school terms, the delivery calendar and the fresh-food check
+- `lib/checkout.ts`: the checkout form and its checks
+
+Add the next year's school terms to `lib/delivery.ts` when they are published. Dates in a year without terms are only checked for weekends and public holidays.
 
 This repository is public. Keep supplier costs, customer details and keys out of it.
