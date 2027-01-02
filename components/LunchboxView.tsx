@@ -1,8 +1,11 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { foodIds, foods, oneTap, type FoodId, type SectionId } from "@/lib/foods";
 import { DAYS, NUTS_FROM_AGE, add, allowed, ideaBox, ideas, remove, sectionIds, sections, shoppingList } from "@/lib/lunchbox";
+import { setCartDays } from "@/lib/checkoutStore";
 import { setBox, setChild, setDay, setWeek, useLunchbox } from "@/lib/lunchboxStore";
+import { boxPrice, rands, weekPrice } from "@/lib/prices";
 import { MAX_AGE, MIN_AGE, SEX_MATTERS_FROM, bandOf, entries, type Box } from "@/lib/nutrition";
 import { FoodIcon } from "./FoodArt";
 import { Lunchbox } from "./Lunchbox";
@@ -23,6 +26,9 @@ export function LunchboxView() {
   const child = { age, sex };
   const rules = { age, nutFree };
   const who = `${[8, 11, 18].includes(age) ? "an" : "a"} ${age}-year-old ${sex}`;
+  const started = DAYS.map((_, i) => i).filter((i) => entries(week[i]).length > 0);
+  const price = boxPrice(box);
+  const total = weekPrice(started.map((i) => week[i]));
   const shopping = shoppingList(week);
 
   useEffect(() => { if (checked) checkHeading.current?.focus(); }, [checked]);
@@ -96,6 +102,7 @@ export function LunchboxView() {
             <Lunchbox box={box} label={empty ? `${DAYS[day]}’s lunchbox, empty` : `${DAYS[day]}’s lunchbox: ${describe(box)}`} onRemove={takeOut} onSection={setSection} />
             <Glance box={box} child={child} />
           </div>
+          {price !== null && <p className="daycost"><b>{rands(price)}</b> for {DAYS[day]}&rsquo;s box{started.length > 1 && total !== null && `, ${rands(total)} for all ${started.length} boxes`}</p>}
           <p className="said" role="status">{message}</p>
 
           <div className="tabs" role="group" aria-label="Kind of food">
@@ -126,6 +133,16 @@ export function LunchboxView() {
             <button type="button" className="button" disabled={empty} onClick={() => { setChecked(true); checkHeading.current?.focus(); }}>Check this lunchbox</button>
             {!empty && <button type="button" className="quiet" onClick={() => { setBox({}); setChecked(false); setMessage(`${DAYS[day]}’s box is empty again.`); }}>Empty the box</button>}
           </div>
+          {started.length > 0 && (
+            <section className="order">
+              <h2>Happy with it?</h2>
+              <p>Check out one day, or every box you have built this week.</p>
+              <div>
+                {!empty && <Link className={started.length > 1 ? "button plain" : "button"} href="/checkout" onClick={() => setCartDays([day])}>Check out {DAYS[day]}&rsquo;s box</Link>}
+                {(started.length > 1 || empty) && <Link className="button" href="/checkout" onClick={() => setCartDays(started)}>{started.length === 1 ? `Check out ${DAYS[started[0]]}’s box` : started.length === DAYS.length ? "Check out the whole week" : `Check out all ${started.length} boxes`}</Link>}
+              </div>
+            </section>
+          )}
           {checked && !empty && (
             <section className="check">
               <h2 ref={checkHeading} tabIndex={-1}>How {DAYS[day]}&rsquo;s box looks</h2>
