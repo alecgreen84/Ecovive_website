@@ -4,24 +4,24 @@ import { entries, type Box } from "./nutrition";
 /* ---------- Settings to change when the real delivery rules are known ---------- */
 
 export type Method = "school" | "home";
-export interface Slot { id: string; name: string; time: string; /** Arrives in time for lunch the same day. */ sameDay: boolean }
+export interface Slot { id: string; name: string; time: string; /** Hour it starts, in South Africa. */ from: number; /** Arrives in time for lunch the same day. */ sameDay: boolean }
 
-/** Our placeholders. Ecovive has not set these yet. */
+/** The notice is Ecovive's rule. The delivery days and time slots are our placeholders. */
 export const settings = {
-  /** An order on Monday with 2 days' notice can arrive on Wednesday at the earliest. */
-  noticeDays: 2,
+  /** Hours between the order and the start of the first delivery slot. */
+  noticeHours: { oneBox: 48, moreBoxes: 72 },
   weeksAhead: 8,
   /** Days we deliver to homes, where 0 is Sunday. School deliveries follow school days. */
   homeDays: [1, 2, 3, 4, 5, 6],
   slots: {
     school: [
-      { id: "early", name: "Before school", time: "07:00 to 08:00", sameDay: true },
-      { id: "break", name: "Before first break", time: "08:00 to 10:00", sameDay: true },
+      { id: "early", name: "Before school", time: "07:00 to 08:00", from: 7, sameDay: true },
+      { id: "break", name: "Before first break", time: "08:00 to 10:00", from: 8, sameDay: true },
     ],
     home: [
-      { id: "morning", name: "Before school", time: "06:00 to 07:00", sameDay: true },
-      { id: "afternoon", name: "Afternoon", time: "14:00 to 17:00", sameDay: false },
-      { id: "evening", name: "Evening", time: "17:00 to 19:00", sameDay: false },
+      { id: "morning", name: "Before school", time: "06:00 to 07:00", from: 6, sameDay: true },
+      { id: "afternoon", name: "Afternoon", time: "14:00 to 17:00", from: 14, sameDay: false },
+      { id: "evening", name: "Evening", time: "17:00 to 19:00", from: 17, sameDay: false },
     ],
   } as Record<Method, Slot[]>,
 };
@@ -46,7 +46,9 @@ export const addDays = (date: string, n: number) => iso(ms(date) + n * DAY);
 export const daysBetween = (from: string, to: string) => Math.round((ms(to) - ms(from)) / DAY);
 export const weekday = (date: string) => new Date(ms(date)).getUTCDay();
 /** Today in South Africa, which is two hours ahead of UTC all year. */
-export const todayInSA = (now = Date.now()) => iso(now + 2 * 3_600_000);
+const HOUR = 3_600_000;
+export const todayInSA = (now: number) => iso(now + 2 * HOUR);
+const startsAt = (date: string, slot: Slot) => ms(date) + (slot.from - 2) * HOUR;
 
 const write = (options: Intl.DateTimeFormatOptions) => {
   const f = new Intl.DateTimeFormat("en-GB", { ...options, timeZone: "UTC" });
@@ -145,22 +147,25 @@ export const blockedText: Record<Blocked, string> = {
   gap: "a holiday falls before the last box",
 };
 
+export const noticeFor = (boxes: number) => (boxes > 1 ? settings.noticeHours.moreBoxes : settings.noticeHours.oneBox);
+
 /** Why a delivery can't be on this date, or null when it can. */
-export function blocked(date: string, today: string, days: number[], method: Method, slot: Slot): Blocked | null {
+export function blocked(date: string, now: number, days: number[], method: Method, slot: Slot): Blocked | null {
+  const today = todayInSA(now);
   if (date < today) return "past";
-  if (date < addDays(today, settings.noticeDays)) return "soon";
+  if (startsAt(date, slot) - now < noticeFor(days.length) * HOUR) return "soon";
   if (date > addDays(today, settings.weeksAhead * 7)) return "far";
   if (!delivers(date, method)) return "closed";
   const lunches = lunchDates(days, date, method, slot);
   return daysBetween(date, lunches[lunches.length - 1]) > 13 ? "gap" : null;
 }
 
-export const openDates = (today: string, days: number[], method: Method, slot: Slot) =>
-  Array.from({ length: settings.weeksAhead * 7 + 1 }, (_, i) => addDays(today, i)).filter((d) => !blocked(d, today, days, method, slot));
+export const openDates = (now: number, days: number[], method: Method, slot: Slot) =>
+  Array.from({ length: settings.weeksAhead * 7 + 1 }, (_, i) => addDays(todayInSA(now), i)).filter((d) => !blocked(d, now, days, method, slot));
 
 /** The freshest date that puts the first box on its own weekday, in the first school week it can, or else the first open date. */
-export function suggestDate(today: string, days: number[], method: Method, slot: Slot): string | null {
-  const open = openDates(today, days, method, slot);
+export function suggestDate(now: number, days: number[], method: Method, slot: Slot): string | null {
+  const open = openDates(now, days, method, slot);
   const firstLunch = (d: string) => lunchDates(days, d, method, slot)[0];
   const lunch = open.map(firstLunch).find((l) => weekday(l) === days[0] + 1 && isLunchDay(l, "school"));
   return open.filter((d) => firstLunch(d) === lunch).pop() ?? open[0] ?? null;

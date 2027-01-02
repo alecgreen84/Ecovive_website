@@ -3,6 +3,8 @@ import { check, emptyDetails, isPhone } from "./checkout";
 import { addDays, blocked, isLunchDay, isPublicHoliday, lunchDates, monthGrid, plan, settings, staleBoxes, suggestDate, todayInSA, weekday, type CartBox } from "./delivery";
 import { ideaBox, ideas } from "./lunchbox";
 
+/** Noon in South Africa. */
+const noon = (date: string) => Date.parse(`${date}T10:00:00Z`);
 const week: CartBox[] = ideas.map((idea, day) => ({ day, box: ideaBox(idea, 0) }));
 const all = [0, 1, 2, 3, 4];
 const [morning, , evening] = settings.slots.home;
@@ -31,26 +33,36 @@ describe("dates", () => {
 });
 
 describe("the calendar", () => {
-  it("blocks dates inside the notice period and opens the one after", () => {
-    const today = "2027-02-01";
-    const first = addDays(today, settings.noticeDays);
-    expect(blocked(addDays(today, -1), today, [0], "school", early)).toBe("past");
-    expect(blocked(today, today, [0], "school", early)).toBe("soon");
-    expect(blocked(addDays(first, -1), today, [0], "school", early)).toBe("soon");
-    expect(blocked(first, today, [0], "school", early)).toBe(null);
+  it("needs 48 hours for one box, counted to the start of the time slot", () => {
+    const [today, now] = ["2027-02-01", noon("2027-02-01")];
+    expect(blocked("2027-01-31", now, [0], "school", early)).toBe("past");
+    expect(blocked(today, now, [0], "school", early)).toBe("soon");
+    // Wednesday 07:00 is 43 hours away, and Wednesday 17:00 is 53.
+    expect(blocked("2027-02-03", now, [0], "school", early)).toBe("soon");
+    expect(blocked("2027-02-04", now, [0], "school", early)).toBe(null);
+    expect(blocked("2027-02-03", now, [0], "home", evening)).toBe(null);
+    expect(blocked("2027-02-03", Date.parse("2027-02-01T05:00:00Z"), [0], "school", early)).toBe(null);
+    expect(blocked("2027-02-03", Date.parse("2027-02-01T05:01:00Z"), [0], "school", early)).toBe("soon");
+  });
+  it("needs 72 hours for more than one box", () => {
+    const now = noon("2027-02-01");
+    for (const days of [[0, 1], all]) {
+      expect(blocked("2027-02-04", now, days, "school", early)).toBe("soon");
+      expect(blocked("2027-02-05", now, days, "school", early)).toBe(null);
+    }
   });
   it("blocks Sundays, holidays and a week cut off by the end of term", () => {
-    expect(blocked("2027-02-07", "2027-02-01", all, "home", morning)).toBe("closed");
-    expect(blocked("2027-03-26", "2027-03-15", [0], "home", morning)).toBe("closed");
-    expect(blocked("2027-03-18", "2027-03-10", all, "school", early)).toBe("gap");
-    expect(blocked("2027-03-18", "2027-03-10", [0], "school", early)).toBe(null);
+    expect(blocked("2027-02-07", noon("2027-02-01"), all, "home", morning)).toBe("closed");
+    expect(blocked("2027-03-26", noon("2027-03-15"), [0], "home", morning)).toBe("closed");
+    expect(blocked("2027-03-18", noon("2027-03-10"), all, "school", early)).toBe("gap");
+    expect(blocked("2027-03-18", noon("2027-03-10"), [0], "school", early)).toBe(null);
   });
   it("suggests a date that keeps boxes on their own weekday", () => {
-    expect(suggestDate("2027-01-02", all, "school", early)).toBe("2027-01-18");
-    expect(suggestDate("2027-01-02", all, "home", morning)).toBe("2027-01-18");
-    expect(suggestDate("2027-02-01", [2], "school", early)).toBe("2027-02-03");
-    expect(suggestDate("2027-02-01", all, "home", evening)).toBe("2027-02-06");
-    expect(suggestDate("2027-02-01", all, "home", morning)).toBe("2027-02-08");
+    expect(suggestDate(noon("2027-01-02"), all, "school", early)).toBe("2027-01-18");
+    expect(suggestDate(noon("2027-01-02"), all, "home", morning)).toBe("2027-01-18");
+    expect(suggestDate(noon("2027-02-01"), [3], "school", early)).toBe("2027-02-04");
+    expect(suggestDate(noon("2027-02-01"), all, "home", evening)).toBe("2027-02-06");
+    expect(suggestDate(noon("2027-02-01"), all, "home", morning)).toBe("2027-02-08");
   });
 });
 
@@ -76,7 +88,7 @@ describe("the plan", () => {
     for (const slot of settings.slots.home) {
       for (let i = 0; i < 28; i++) {
         const date = addDays("2027-02-01", i);
-        if (blocked(date, "2027-01-20", all, "home", slot)) continue;
+        if (blocked(date, noon("2027-01-20"), all, "home", slot)) continue;
         const p = plan(week, date, "home", slot, true);
         expect(staleBoxes(p), `${date} ${slot.id}`).toEqual([]);
         expect(p.flatMap((d) => d.boxes)).toHaveLength(5);

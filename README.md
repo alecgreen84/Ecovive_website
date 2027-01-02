@@ -19,7 +19,8 @@ npm run build
 - `lib/foodValues.ts`: nutrients per 100 g, with sources
 - `lib/nutrition.ts`: daily needs by age, and how a box compares with one school lunch (a third of the day)
 - `lib/lunchbox.ts`: how food fits in the box, the five week ideas, and the advice after a check
-- `lib/delivery.ts`: delivery settings (days of notice, delivery days, time slots), school terms, the delivery calendar and the fresh-food check
+- `lib/prices.ts`: what customers pay for lunchbox food. Prices stay hidden while any food in a box has none
+- `lib/delivery.ts`: delivery settings (hours of notice, delivery days, time slots), school terms, the delivery calendar and the fresh-food check
 - `lib/checkout.ts`: the checkout form and its checks
 
 Add the next year's school terms to `lib/delivery.ts` when they are published. Dates in a year without terms are only checked for weekends and public holidays.

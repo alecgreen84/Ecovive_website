@@ -3,11 +3,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type HTMLInputTypeAttribute } from "react";
 import { check, provinces, type Errors, type Field } from "@/lib/checkout";
 import { addToCart, setDetails, setOrder, takeFromCart, useCart, useOrder } from "@/lib/checkoutStore";
-import { blocked, longDate, openDates, plan, settings, shortDate, staleBoxes, suggestDate, todayInSA, type CartBox, type Delivery, type Method, type Slot } from "@/lib/delivery";
+import { blocked, longDate, noticeFor, openDates, plan, settings, shortDate, staleBoxes, suggestDate, type CartBox, type Delivery, type Method, type Slot } from "@/lib/delivery";
 import { foods, type FoodId } from "@/lib/foods";
 import { DAYS } from "@/lib/lunchbox";
 import { setDay, setWeek, useLunchbox } from "@/lib/lunchboxStore";
 import { entries, type Box } from "@/lib/nutrition";
+import { boxPrice, rands, weekPrice } from "@/lib/prices";
 import { Calendar } from "./Calendar";
 import { Lunchbox } from "./Lunchbox";
 
@@ -30,10 +31,10 @@ export function CheckoutView() {
     );
   }
   // Only the browser gets here, because the cart is empty while the page is built. So reading the clock is safe.
-  return <Checkout cart={cart} today={todayInSA()} />;
+  return <Checkout cart={cart} now={Date.now()} />;
 }
 
-function Checkout({ cart, today }: { cart: CartBox[]; today: string }) {
+function Checkout({ cart, now }: { cart: CartBox[]; now: number }) {
   const { method, slot: slots, date: picked, split, details } = useOrder();
   const [reviewing, setReviewing] = useState(false);
   const [tried, setTried] = useState(false);
@@ -42,9 +43,9 @@ function Checkout({ cart, today }: { cart: CartBox[]; today: string }) {
 
   const days = cart.map((b) => b.day);
   const slot = settings.slots[method].find((s) => s.id === slots[method]) ?? settings.slots[method][0];
-  const date = picked && !blocked(picked, today, days, method, slot) ? picked : suggestDate(today, days, method, slot);
+  const date = picked && !blocked(picked, now, days, method, slot) ? picked : suggestDate(now, days, method, slot);
   const deliveries = date ? plan(cart, date, method, slot, split) : [];
-  const [firstOpen] = openDates(today, days, method, slot);
+  const [firstOpen] = openDates(now, days, method, slot);
   const errors = check(details, method);
 
   function show(review: boolean) {
@@ -114,8 +115,8 @@ function Checkout({ cart, today }: { cart: CartBox[]; today: string }) {
           <div className="when">
             <div>
               <h3>{cart.length > 1 ? "First delivery" : "Delivery date"}</h3>
-              <Calendar key={method} today={today} days={days} method={method} slot={slot} value={date} also={deliveries.map((d) => d.date)} onPick={(d) => setOrder({ date: d })} />
-              <p className="small-print">We need {settings.noticeDays} days&rsquo; notice.{firstOpen && ` The first date we can make is ${shortDate(firstOpen)}.`} Grey dates can&rsquo;t be chosen{method === "school" && ", including public school holidays"}.</p>
+              <Calendar key={method} now={now} days={days} method={method} slot={slot} value={date} also={deliveries.map((d) => d.date)} onPick={(d) => setOrder({ date: d })} />
+              <p className="small-print">We need {noticeFor(cart.length)} hours&rsquo; notice for {cart.length > 1 ? "more than one box" : "one box"}.{firstOpen && ` The first date we can make at this time of day is ${shortDate(firstOpen)}.`} Grey dates can&rsquo;t be chosen{method === "school" && ", including public school holidays"}.</p>
             </div>
             <div aria-live="polite">
               <h3>What arrives when</h3>
@@ -152,7 +153,7 @@ function CartList({ cart }: { cart: CartBox[] }) {
         {cart.map(({ day, box }) => (
           <li key={day}>
             <Lunchbox box={box} label={`${DAYS[day]}’s lunchbox`} />
-            <div><h3>{DAYS[day]}&rsquo;s box</h3><p>{names(entries(box).map(([id]) => id))}</p></div>
+            <div><h3>{DAYS[day]}&rsquo;s box</h3><p>{names(entries(box).map(([id]) => id))}</p><Price box={box} /></div>
             <div className="acts">
               <Link className="small" href="/lunchbox#builder" onClick={() => setDay(day)}>Change<span className="sr"> {DAYS[day]}&rsquo;s box</span></Link>
               <button type="button" className="quiet" onClick={() => takeFromCart(day)}>Remove<span className="sr"> {DAYS[day]}&rsquo;s box</span></button>
@@ -160,6 +161,7 @@ function CartList({ cart }: { cart: CartBox[] }) {
           </li>
         ))}
       </ul>
+      <Total cart={cart} />
       {others.length > 0 && (
         <div className="others">
           <p>Also built this week:</p>
@@ -168,6 +170,15 @@ function CartList({ cart }: { cart: CartBox[] }) {
       )}
     </section>
   );
+}
+
+function Price({ box }: { box: Box }) {
+  const price = boxPrice(box);
+  return price === null ? null : <b className="boxprice">{rands(price)}</b>;
+}
+function Total({ cart }: { cart: CartBox[] }) {
+  const total = weekPrice(cart.map((b) => b.box));
+  return total === null ? null : <p className="carttotal"><b>{rands(total)}</b> for {boxCount(cart.length)}, before delivery</p>;
 }
 
 function Schedule({ deliveries, slot }: { deliveries: Delivery[]; slot: Slot }) {
@@ -244,7 +255,8 @@ function Review({ heading, cart, deliveries, method, slot, onBack }: {
       <h1 ref={heading} tabIndex={-1}>Review your order</h1>
       <section>
         <h2>{boxCount(cart.length)}</h2>
-        <ul className="lines">{cart.map(({ day, box }) => <li key={day}><span><b>{DAYS[day]}&rsquo;s box</b><small>{contents(box)}</small></span></li>)}</ul>
+        <ul className="lines">{cart.map(({ day, box }) => <li key={day}><span><b>{DAYS[day]}&rsquo;s box</b><small>{contents(box)}</small></span><Price box={box} /></li>)}</ul>
+        <Total cart={cart} />
         {nutFree && <p>Packed for a nut-free school.</p>}
       </section>
       <div className="split">
@@ -262,7 +274,7 @@ function Review({ heading, cart, deliveries, method, slot, onBack }: {
       </div>
       <section className="fresh">
         <h2>Payment is coming soon</h2>
-        <p>This is as far as the checkout goes for now. No order has been placed, and your details have not been saved or sent to us. Prices will show here when orders open.</p>
+        <p>This is as far as the checkout goes for now. No order has been placed, and your details have not been saved or sent to us. {weekPrice(cart.map((b) => b.box)) === null && "Prices will show here when orders open."}</p>
       </section>
       <button type="button" className="button plain" onClick={onBack}>Change something</button>
     </main>

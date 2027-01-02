@@ -206,6 +206,10 @@ dd { margin: 0; font-weight: 700; }
 .lunchpromo .lunchbox { max-width: 540px; margin-inline: auto; }
 
 /* Lunchbox cart and checkout */
+.daycost { margin-top: 12px; }
+.daycost b, .carttotal b { font-size: 26px; font-weight: 750; margin-right: 4px; }
+.boxprice { display: block; margin-top: 4px; font-size: 19px; }
+.checkout .carttotal { margin-top: 16px; }
 .order { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
 .order h2 { font-size: 26px; }
 .order p { margin-top: 6px; }

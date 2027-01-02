@@ -5,6 +5,7 @@ import { foodIds, foods, oneTap, type FoodId, type SectionId } from "@/lib/foods
 import { DAYS, NUTS_FROM_AGE, add, allowed, ideaBox, ideas, remove, sectionIds, sections, shoppingList } from "@/lib/lunchbox";
 import { setCartDays } from "@/lib/checkoutStore";
 import { setBox, setChild, setDay, setWeek, useLunchbox } from "@/lib/lunchboxStore";
+import { boxPrice, rands, weekPrice } from "@/lib/prices";
 import { MAX_AGE, MIN_AGE, SEX_MATTERS_FROM, bandOf, entries, type Box } from "@/lib/nutrition";
 import { FoodIcon } from "./FoodArt";
 import { Lunchbox } from "./Lunchbox";
@@ -26,6 +27,8 @@ export function LunchboxView() {
   const rules = { age, nutFree };
   const who = `${[8, 11, 18].includes(age) ? "an" : "a"} ${age}-year-old ${sex}`;
   const started = DAYS.map((_, i) => i).filter((i) => entries(week[i]).length > 0);
+  const price = boxPrice(box);
+  const total = weekPrice(started.map((i) => week[i]));
   const shopping = shoppingList(week);
 
   useEffect(() => { if (checked) checkHeading.current?.focus(); }, [checked]);
@@ -99,6 +102,7 @@ export function LunchboxView() {
             <Lunchbox box={box} label={empty ? `${DAYS[day]}’s lunchbox, empty` : `${DAYS[day]}’s lunchbox: ${describe(box)}`} onRemove={takeOut} onSection={setSection} />
             <Glance box={box} child={child} />
           </div>
+          {price !== null && <p className="daycost"><b>{rands(price)}</b> for {DAYS[day]}&rsquo;s box{started.length > 1 && total !== null && `, ${rands(total)} for all ${started.length} boxes`}</p>}
           <p className="said" role="status">{message}</p>
 
           <div className="tabs" role="group" aria-label="Kind of food">

@@ -1,14 +1,15 @@
 "use client";
 import { useState } from "react";
-import { addDays, blocked, blockedText, longDate, monthGrid, monthName, settings, type Method, type Slot } from "@/lib/delivery";
+import { addDays, blocked, blockedText, longDate, monthGrid, monthName, settings, todayInSA, type Method, type Slot } from "@/lib/delivery";
 
 const headings = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 /** Pick a delivery date. Dates we can't make are grey. `also` marks later deliveries in the same order. */
-export function Calendar({ today, days, method, slot, value, also, onPick }: {
-  today: string; days: number[]; method: Method; slot: Slot; value: string | null; also: string[]; onPick: (date: string) => void;
+export function Calendar({ now, days, method, slot, value, also, onPick }: {
+  now: number; days: number[]; method: Method; slot: Slot; value: string | null; also: string[]; onPick: (date: string) => void;
 }) {
   const [turned, setTurned] = useState<string | null>(null);
+  const today = todayInSA(now);
   const first = today.slice(0, 7);
   const last = addDays(today, settings.weeksAhead * 7).slice(0, 7);
   const month = turned ?? value?.slice(0, 7) ?? first;
@@ -25,7 +26,7 @@ export function Calendar({ today, days, method, slot, value, also, onPick }: {
         {headings.map((h) => <small key={h} aria-hidden="true">{h}</small>)}
         {monthGrid(month).map((date, i) => {
           if (!date) return <span key={i} />;
-          const why = blocked(date, today, days, method, slot);
+          const why = blocked(date, now, days, method, slot);
           const later = date !== value && also.includes(date);
           return (
             <button key={date} type="button" disabled={why !== null} aria-pressed={date === value} className={later ? "later" : undefined}
