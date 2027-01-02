@@ -25,7 +25,7 @@ export function LunchboxCheck({ box, child, nutFree, onAdd, onRemove }: {
     <>
       <p className="lead">
         {short.length + over.length === 0
-          ? "This box covers everything we check for one school meal."
+          ? "This box covers everything we check for one school lunch."
           : `${all.length - short.length - over.length} of ${all.length} checks look good.`}
         {short.length > 0 && ` It could use more ${names(short)}.`}
         {over.length > 0 && ` It is over on ${names(over)}.`}
@@ -59,9 +59,9 @@ export function LunchboxCheck({ box, child, nutFree, onAdd, onRemove }: {
           </ul>
         </>
       )}
-      {short.length > 0 && additions.length === 0 && <p>Nothing else on the list closes the gap without going over somewhere. Breakfast and supper can make up the rest.</p>}
+      {short.length > 0 && additions.length === 0 && <p>Nothing else on the list closes the gap without going over somewhere. Breakfast and dinner can make up the rest.</p>}
       {notes.length > 0 && <><h3>When you pack it</h3><ul className="notes">{notes.map((n) => <li key={n}>{n}</li>)}</ul></>}
-      <p className="small-print">This is a guide, not medical advice. Food values are estimates, and one light meal is made up over the day. For allergies or a special diet, ask a dietitian or your clinic.</p>
+      <p className="small-print">This is a guide, not medical advice. Food values are estimates, and breakfast and dinner can make up for a light lunch. For allergies or a special diet, ask a dietitian or your clinic.</p>
     </>
   );
 }

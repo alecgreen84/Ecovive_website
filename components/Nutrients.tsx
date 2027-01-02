@@ -31,7 +31,7 @@ export function Nutrients({ box, child, who }: { box: Box; child: Child; who: st
   return (
     <section className="nutrients" aria-labelledby="nutrients">
       <h2 id="nutrients">What&rsquo;s in the box</h2>
-      <p>Compared with one school meal for {who}, which is a third of the day. The line on each bar marks the target.</p>
+      <p>Compared with one school lunch for {who}: a third of the day&rsquo;s needs, with breakfast and dinner bringing the rest. The line on each bar marks the lunch target.</p>
       {groups.map(([group, title]) => (
         <div key={group}>
           <h3>{title}</h3>
@@ -64,7 +64,7 @@ export function DailyNeeds({ child, who }: { child: Child; who: string }) {
     <details className="needs">
       <summary>Daily needs for {who}</summary>
       <table>
-        <thead><tr><th scope="col">Nutrient</th><th scope="col">A day</th><th scope="col">This meal</th></tr></thead>
+        <thead><tr><th scope="col">Nutrient</th><th scope="col">Whole day</th><th scope="col">This lunch</th></tr></thead>
         <tbody>
           {nutrients.map((n) => {
             const { target } = day[n.id];

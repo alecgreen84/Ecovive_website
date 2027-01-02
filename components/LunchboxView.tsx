@@ -62,7 +62,7 @@ export function LunchboxView() {
       <section className="paper lunchhead">
         <div>
           <h1>Build a school lunchbox together</h1>
-          <p className="lead">Pick your child&rsquo;s age, then let them fill the box. You&rsquo;ll see how it compares with what one school meal should bring.</p>
+          <p className="lead">Pick your child&rsquo;s age, then let them fill the box. You&rsquo;ll see how it compares with what one school lunch should bring.</p>
         </div>
         <form className="child" onSubmit={(e) => e.preventDefault()}>
           <label>Age

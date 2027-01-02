@@ -35,7 +35,7 @@ export const foods: Record<FoodId, Food> = {
   beefBalls: { name: "Beef balls", unit: count("ball"), section: "main", grams: 20, step: 1, size: [56, 54], chilled: true },
   chickenNuggets: { name: "Chicken nuggets", unit: count("nugget"), section: "main", grams: 18, step: 1, size: [68, 50], chilled: true },
   pie: { name: "Mini pie", unit: count("mini pie"), section: "main", grams: 60, step: 1, size: [96, 96], chilled: true },
-  droewors: { name: "Droëwors (10 cm)", unit: count("stick"), section: "main", grams: 10, step: 1, size: [150, 24] },
+  droewors: { name: "Droëwors", unit: (n) => `${n * 10} g`, section: "main", grams: 10, step: 1, size: [150, 24] },
 
   strawberries: { name: "Strawberries", unit: count("strawberry", "strawberries"), section: "fruit", grams: 15, step: 1, size: [46, 52], colour: "red" },
   blueberries: { name: "Blueberries", unit: count("blueberry", "blueberries"), section: "fruit", grams: 1.5, step: 8, size: [25, 25], colour: "purple" },

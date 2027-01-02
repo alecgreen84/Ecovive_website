@@ -17,7 +17,7 @@ npm run build
 - `lib/scale.ts`: scaling, rounding, combining recipes into one pack, and prices
 - `lib/foods.ts`: what can go in a lunchbox, with estimated weights per unit
 - `lib/foodValues.ts`: nutrients per 100 g, with sources
-- `lib/nutrition.ts`: daily needs by age, and how a box compares with one school meal (a third of the day)
+- `lib/nutrition.ts`: daily needs by age, and how a box compares with one school lunch (a third of the day)
 - `lib/lunchbox.ts`: how food fits in the box, the five week ideas, and the advice after a check
 
 This repository is public. Keep supplier costs, customer details and keys out of it.
