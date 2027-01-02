@@ -1,7 +1,7 @@
 import { per100g } from "./foodValues";
 
 /**
- * What can go in a lunchbox. The items come from Ecovive's own list. Weights per unit are our
+ * What can go in a lunchbox. The items are the ones Ecovive chose. Weights per unit are our
  * estimates, so correct `grams` when the real portion is known.
  *
  * Supplier costs do not belong here: this repository is public.
@@ -35,7 +35,7 @@ export const foods: Record<FoodId, Food> = {
   beefBalls: { name: "Beef balls", unit: count("ball"), section: "main", grams: 20, step: 1, size: [56, 54], chilled: true },
   chickenNuggets: { name: "Chicken nuggets", unit: count("nugget"), section: "main", grams: 18, step: 1, size: [68, 50], chilled: true },
   pie: { name: "Mini pie", unit: count("mini pie"), section: "main", grams: 60, step: 1, size: [96, 96], chilled: true },
-  droewors: { name: "Droëwors (10 cm)", unit: count("stick"), section: "main", grams: 10, step: 1, size: [150, 24] },
+  droewors: { name: "Droëwors", unit: (n) => `${n * 10} g`, section: "main", grams: 10, step: 1, size: [150, 24] },
 
   strawberries: { name: "Strawberries", unit: count("strawberry", "strawberries"), section: "fruit", grams: 15, step: 1, size: [46, 52], colour: "red" },
   blueberries: { name: "Blueberries", unit: count("blueberry", "blueberries"), section: "fruit", grams: 1.5, step: 8, size: [25, 25], colour: "purple" },
@@ -48,6 +48,7 @@ export const foods: Record<FoodId, Food> = {
   cherryTomatoes: { name: "Cherry tomatoes", unit: count("tomato", "tomatoes"), section: "veg", grams: 15, step: 1, size: [42, 44], colour: "red" },
 
   riceCracker: { name: "Rice cracker", unit: count("cracker"), section: "snack", grams: 9, step: 1, size: [78, 78] },
+  wholeGrainCracker: { name: "Whole grain cracker", unit: count("cracker"), section: "snack", grams: 8, step: 1, size: [68, 68] },
   pretzels: { name: "Pretzels", unit: count("pretzel"), section: "snack", grams: 3, step: 3, size: [44, 38] },
   dateBalls: { name: "Date balls", unit: count("ball"), section: "snack", grams: 20, step: 1, size: [50, 50], nuts: true },
   proteinBrownie: { name: "Protein brownie", unit: count("brownie"), section: "snack", grams: 40, step: 1, size: [78, 64], chilled: true },

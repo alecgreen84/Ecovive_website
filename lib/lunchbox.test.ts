@@ -31,6 +31,15 @@ describe("reading a box", () => {
     expect(egg.target).toBeCloseTo(19 / 3);
     expect(egg.state).toBe("good");
   });
+  it("uses the lunch share for every nutrient, age and limit", () => {
+    for (const child of children) {
+      const day = dailyNeeds(child);
+      for (const r of readings({}, child)) {
+        expect(r.target * 3).toBeCloseTo(day[r.id].target);
+        if (r.max && r.group !== "limit") expect(r.max * 3).toBeCloseTo(day[r.id].max!);
+      }
+    }
+  });
   it("calls out what is short and what is over", () => {
     expect(read({ eggs: 1 }, five, "vitC").state).toBe("short");
     expect(read({ droewors: 4 }, five, "sodium").state).toBe("over");
@@ -63,6 +72,10 @@ describe("the box", () => {
     let box: Box | null = {}, n = 0;
     while (box && n < 50) { box = add(box, "apple"); n++; }
     expect(box).toBeNull();
+  });
+  it("measures droëwors in grams", () => {
+    expect(foods.droewors.unit(2)).toBe("20 g");
+    expect(foods.droewors.grams).toBe(10);
   });
   it("adds and takes out by the tap", () => {
     expect(add({}, "grapes")).toEqual({ grapes: 5 });

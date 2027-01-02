@@ -19,7 +19,10 @@ export const MIN_AGE = 4;
 export const MAX_AGE = 18;
 /** Recommended intakes are the same for girls and boys below this age. */
 export const SEX_MATTERS_FROM = 9;
-/** One school meal as a share of the day. */
+/**
+ * School lunch as a share of the day, with breakfast and dinner bringing the rest. US school lunches
+ * use the same third (https://www.nationalacademies.org/read/12751/chapter/9).
+ */
 export const MEAL_SHARE = 1 / 3;
 /** Below this part of the meal target, a nutrient is called short. */
 export const SHORT_BELOW = 0.75;

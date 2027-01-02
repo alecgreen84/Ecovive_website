@@ -145,6 +145,15 @@ const art: Record<FoodId, ReactNode> = {
       {crumbs([[-14, -18], [4, -15], [20, -2], [-18, 8], [-2, 2], [12, 14], [-10, 24]], "#fff8e6", 3.4)}
     </>
   ),
+  wholeGrainCracker: (
+    <>
+      <rect x="-33" y="-32" width="66" height="66" rx="8" fill="#8f5f2c" />
+      <rect x="-33" y="-33" width="66" height="63" rx="8" fill="#c8934f" />
+      <rect x="-27" y="-27" width="54" height="51" rx="5" fill="#d6a564" />
+      {crumbs([[-16, -16], [0, -16], [16, -16], [-16, -1], [0, -1], [16, -1], [-16, 14], [0, 14], [16, 14]], "#8f5f2c", 2)}
+      {[[-9, -9, 30], [8, -7, 110], [-22, 5, 70], [9, 7, 10], [-7, 7, 140], [22, -10, 60], [-21, -21, 20], [20, 20, 130], [7, -23, 0], [-8, 20, 50]].map(([x, y, r]) => <ellipse key={`${x} ${y}`} rx="3.8" ry="1.9" fill={r > 60 ? "#7a4a20" : "#f3dfb4"} transform={`translate(${x} ${y}) rotate(${r})`} />)}
+    </>
+  ),
   pretzels: (
     <>
       <path d="M0 12 C-22 14 -24 -14 -10 -14 C2 -14 4 6 14 13 M0 12 C22 14 24 -14 10 -14 C-2 -14 -4 6 -14 13" fill="none" stroke="#7a431a" strokeWidth="8" strokeLinecap="round" />
