@@ -1,56 +1,21 @@
 "use client";
-import { useSyncExternalStore } from "react";
+import { persisted } from "./persisted";
 import { clampPeople, cleanPack, type Pack } from "./scale";
 
 interface State { people: number; pack: Pack }
-const KEY = "ecovive-pack-v1";
-const initial: State = { people: 4, pack: {} };
-let state = initial;
-let loaded = false;
-const listeners = new Set<() => void>();
 
-function load() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    state = raw ? { people: clampPeople(raw.people), pack: cleanPack(raw.pack) } : initial;
-  } catch {
-    // Storage can be blocked or hold bad data. Keep what we have.
-  }
-}
+const store = persisted<State>("ecovive-pack-v1", { people: 4, pack: {} }, (raw) => {
+  const r = raw as { people?: number; pack?: unknown };
+  return { people: clampPeople(r.people as number), pack: cleanPack(r.pack) };
+});
 
-function update(next: State) {
-  state = next;
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* still works for this visit */ }
-  listeners.forEach((l) => l());
-}
-
-function onStorage(e: StorageEvent) {
-  if (e.key !== KEY && e.key !== null) return;
-  load();
-  listeners.forEach((l) => l());
-}
-
-function subscribe(listener: () => void) {
-  if (!listeners.size) window.addEventListener("storage", onStorage);
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-    if (!listeners.size) window.removeEventListener("storage", onStorage);
-  };
-}
-
-function snapshot() {
-  if (!loaded) { loaded = true; load(); }
-  return state;
-}
-
-export const useStore = () => useSyncExternalStore(subscribe, snapshot, () => initial);
-
-export const setPeople = (n: number) => update({ ...state, people: clampPeople(n) });
+export const useStore = store.use;
+export const setPeople = (n: number) => store.update((s) => ({ ...s, people: clampPeople(n) }));
 export const setInPack = (slug: string, n: number) =>
-  update({ ...state, pack: { ...state.pack, [slug]: clampPeople(n) } });
-export function removeFromPack(slug: string) {
-  const pack = { ...state.pack };
-  delete pack[slug];
-  update({ ...state, pack });
-}
+  store.update((s) => ({ ...s, pack: { ...s.pack, [slug]: clampPeople(n) } }));
+export const removeFromPack = (slug: string) =>
+  store.update((s) => {
+    const pack = { ...s.pack };
+    delete pack[slug];
+    return { ...s, pack };
+  });
