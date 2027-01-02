@@ -114,10 +114,12 @@ dd { margin: 0; font-weight: 700; }
 
 .lunchhead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px 60px; }
 .lunchhead > div { flex: 1 1 420px; }
+.lunchhead .child { max-width: 440px; }
 .child { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; }
 .child label { display: grid; gap: 4px; font-weight: 700; }
 .child select { font: inherit; color: inherit; min-height: 48px; padding: 6px 12px; border: 3px solid var(--forest); border-radius: 14px; background: #fff; }
 .child .tick { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.child p { flex-basis: 100%; font-size: 15px; color: var(--soft); }
 .child input { width: 24px; height: 24px; margin: 0; accent-color: var(--forest); }
 
 .builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 390px); gap: 36px clamp(28px, 4vw, 64px); align-items: start; padding-top: 32px; scroll-margin-top: 0; }
