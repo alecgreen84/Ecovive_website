@@ -103,6 +103,118 @@ dd { margin: 0; font-weight: 700; }
 .empty .button { margin-top: 24px; }
 .foot { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; padding-block: 30px; border-top: 1px solid var(--line); }
 
+/* Lunchbox builder */
+.lunchbox { display: block; width: 100%; height: auto; user-select: none; }
+.lunchbox text { font: 600 22px var(--font); fill: var(--soft); }
+.lunchbox .section { cursor: pointer; }
+.placed { transition: transform .25s ease-out; }
+.drop { animation: drop .35s cubic-bezier(.3, 1.5, .6, 1); cursor: pointer; }
+@keyframes drop { from { transform: translateY(-70px) scale(1.15); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .placed { transition: none; } .drop { animation: none; } }
+
+.lunchhead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px 60px; }
+.lunchhead > div { flex: 1 1 420px; }
+.child { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; }
+.child label { display: grid; gap: 4px; font-weight: 700; }
+.child select { font: inherit; color: inherit; min-height: 48px; padding: 6px 12px; border: 3px solid var(--forest); border-radius: 14px; background: #fff; }
+.child .tick { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.child input { width: 24px; height: 24px; margin: 0; accent-color: var(--forest); }
+
+.builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 390px); gap: 36px clamp(28px, 4vw, 64px); align-items: start; padding-top: 32px; scroll-margin-top: 0; }
+.build > .tabs { justify-content: flex-start; }
+.days button { display: inline-flex; align-items: center; gap: 8px; }
+.days .brief { display: none; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--leaf); }
+[aria-pressed="true"] .dot { background: var(--sun); }
+.boxwrap { max-width: 680px; margin-top: 16px; }
+.glance { display: none; }
+.said { min-height: 1.55em; margin: 10px 0 14px; color: var(--soft); }
+.foods { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-top: 14px; }
+.foods li { display: flex; flex-direction: column; border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
+.food { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px; border: 0; background: #fff; line-height: 1.25; }
+.food:hover:not(:disabled) { background: #eef1e4; }
+.food:focus-visible, .less:focus-visible { outline-offset: -3px; border-radius: 13px; }
+.food:disabled { cursor: not-allowed; }
+.food:disabled .foodicon { opacity: .35; }
+.food small { font-size: 15px; color: var(--soft); }
+.foodicon { width: 62px; height: 62px; }
+.less { min-height: 44px; border: 0; background: #eef1e4; font-size: 15px; font-weight: 700; }
+.less > span:first-child { margin-right: 8px; font-size: 19px; }
+.done { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 26px; }
+.button:disabled { background: #fff; color: var(--soft); border-color: var(--line); cursor: not-allowed; }
+.small { min-height: 44px; padding: 6px 16px; border: 2px solid var(--forest); border-radius: 22px; background: #fff; font-size: 16px; font-weight: 700; line-height: 1.2; }
+.small:hover { background: #eef1e4; }
+
+.check { margin-top: 26px; padding: clamp(18px, 3vw, 30px); border-radius: 18px; background: var(--paper); }
+.check h3 { margin: 24px 0 8px; }
+.check > p { margin-top: 12px; }
+.check h2:focus { outline: none; }
+.swaps li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.swaps .foodicon { flex: none; width: 52px; height: 52px; }
+.swaps p { flex: 1; line-height: 1.35; }
+.swaps b { display: block; }
+.swaps button { flex: none; max-width: 45%; }
+.notes li { padding: 4px 0 4px 22px; position: relative; }
+.notes li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); }
+.small-print { font-size: 15px; color: var(--soft); }
+
+.nutrients h2, .hunt h2 { font-size: 26px; }
+.nutrients > p { margin-top: 8px; font-size: 16px; color: var(--soft); }
+.nutrients h3 { margin: 20px 0 4px; font-size: 17px; }
+.nutrient { display: grid; grid-template-columns: 1fr 158px; gap: 1px 12px; align-items: center; padding: 6px 10px; margin-inline: -10px; border-radius: 10px; }
+.nutrient + .nutrient { margin-top: 2px; }
+.nname { font-weight: 650; }
+.nstate { min-width: 64px; text-align: right; font-size: 15px; font-weight: 700; }
+.namount { grid-column: 2; text-align: right; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.namount small { font-size: inherit; color: var(--soft); }
+.meter { position: relative; height: 8px; border-radius: 4px; background: #e6e0d2; }
+.meter > span { display: block; height: 100%; border-radius: 4px; background: var(--leaf); transition: width .3s; }
+.meter em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--deep); }
+.nstate i, .glance i { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; background: var(--leaf); color: #fff; font: 700 13px/1 var(--font); }
+.nutrient.short { background: #fcf2d3; }
+.nutrient.short .meter > span { background: #c98a10; }
+.nutrient.over { background: #fbe4dd; }
+.nutrient.over .meter > span { background: #b23a24; }
+.short i, .glance .short i { background: #94660f; }
+.over i, .glance .over i { background: #b23a24; }
+
+.needs { margin-top: 24px; border-block: 1px solid var(--line); }
+.needs summary { min-height: 48px; padding: 11px 0; font-weight: 700; cursor: pointer; }
+.needs table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.needs th, .needs td { padding: 6px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; }
+.needs th:first-child { text-align: left; font-weight: 600; }
+.needs thead th { font-weight: 700; border: 0; }
+.needs p { padding: 12px 0 16px; font-size: 15px; color: var(--soft); }
+
+.hunt { margin-top: 28px; }
+.hunt p { margin: 6px 0 12px; }
+.hunt ul { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.hunt li { display: grid; justify-items: center; gap: 4px; font-size: 15px; text-transform: capitalize; }
+.hunt li > span:first-child { display: grid; place-items: center; width: 46px; height: 46px; border: 3px dashed var(--c); border-radius: 50%; color: #fff; font-size: 22px; }
+.hunt .found > span:first-child { background: var(--c); border-style: solid; }
+.red { --c: #c9342c; } .orange { --c: #d06a14; } .yellow { --c: #b8860b; } .green { --c: #4d7239; } .purple { --c: #6b3a86; }
+
+.ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 30px 22px; margin-top: 26px; }
+.ideas li { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.ideas p { font-size: 16px; }
+.ideas p::first-letter { text-transform: uppercase; }
+.ideas button { margin-top: auto; }
+.shop { columns: 2 320px; column-gap: 60px; margin-top: 16px; }
+.shop li { break-inside: avoid; }
+.lunchpromo .lunchbox { max-width: 540px; margin-inline: auto; }
+
+@media (max-width: 900px) {
+  .builder { grid-template-columns: minmax(0, 1fr); }
+  .boxwrap { position: sticky; top: 0; z-index: 2; margin-inline: calc(-1 * var(--gutter)); padding: 8px var(--gutter); max-width: none; background: #fff; border-bottom: 1px solid var(--line); }
+  .boxwrap .lunchbox { max-height: 42vh; }
+  .glance { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin-top: 6px; font-size: 15px; font-weight: 700; }
+  .glance a { margin-left: auto; padding-block: 8px; }
+  .days button { padding-inline: 12px; }
+  .days .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .days .brief { display: inline; }
+  .foods { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+  .nutrients { scroll-margin-top: 340px; }
+}
 @media (max-width: 760px) {
   .hero, .recipehead { grid-template-columns: minmax(0, 1fr); }
   .milk { grid-template-columns: minmax(0, 1fr); }

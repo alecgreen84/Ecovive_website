@@ -11,6 +11,7 @@ export function Header() {
         <Link className="logo" href="/"><img src="/brand/logo.png" alt="Ecovive home" width="605" height="383" /></Link>
         <nav aria-label="Main">
           <Link href="/#recipes">Recipes</Link>
+          <Link href="/lunchbox">Lunchboxes</Link>
           <Link href="/#how">How it works</Link>
           <Link className="packlink" href="/pack">Your pack{count > 0 && <b>{count}<span className="sr"> {count === 1 ? "recipe" : "recipes"}</span></b>}</Link>
         </nav>

@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { ideaBox, ideas } from "@/lib/lunchbox";
 import { recipes } from "@/lib/recipes";
 import { bySource, combine, formatAmount, formatMinutes, nameOf, peopleLabel, priceOf, rand } from "@/lib/scale";
 import { setPeople, useStore } from "@/lib/store";
+import { Lunchbox } from "./Lunchbox";
 import { People } from "./People";
 import { Table } from "./Table";
 
@@ -59,6 +61,15 @@ export function Home() {
             );
           })}
         </ul>
+      </section>
+
+      <section className="paper hero lunchpromo">
+        <div>
+          <h2>Build a school lunchbox with your kids</h2>
+          <p className="lead">They fill the box, you see how it compares with what their age needs. Start from one of five ideas or make your own.</p>
+          <Link className="button" href="/lunchbox">Build a lunchbox</Link>
+        </div>
+        <Lunchbox box={ideaBox(ideas[1], 0)} label="A lunchbox filled with meatballs, fruit, veg, rice crackers, yoghurt and cheese" />
       </section>
 
       <section className="milk">
