@@ -7,7 +7,7 @@ import { per100g } from "./foodValues";
  * Supplier costs do not belong here: this repository is public.
  */
 export type FoodId = keyof typeof per100g;
-export type SectionId = "main" | "fruit" | "veg" | "snack" | "dairy";
+export type SectionId = "main" | "fruit" | "veg" | "snack" | "dairy" | "drink";
 export type Colour = "red" | "orange" | "yellow" | "green" | "purple";
 
 export interface Food {
@@ -61,6 +61,11 @@ export const foods: Record<FoodId, Food> = {
 
   yoghurt: { name: "Yoghurt (100 g)", unit: count("tub"), section: "dairy", grams: 100, step: 1, size: [112, 112], chilled: true },
   cheese: { name: "Gouda", unit: (n) => `${n * 10} g`, section: "dairy", grams: 10, step: 1, size: [42, 42], chilled: true },
+
+  // Drinks stand beside the box. 200 ml of juice weighs about 210 g.
+  water250: { name: "Water 250\u00a0ml", unit: count("bottle"), section: "drink", grams: 250, step: 1, size: [58, 166] },
+  water500: { name: "Water 500\u00a0ml", unit: count("bottle"), section: "drink", grams: 500, step: 1, size: [72, 226] },
+  fruitJuice: { name: "100% fruit juice 200\u00a0ml", unit: count("box", "boxes"), section: "drink", grams: 210, step: 1, size: [76, 140] },
 };
 
 export const foodIds = Object.keys(foods) as FoodId[];

@@ -77,6 +77,15 @@ describe("the box", () => {
     expect(foods.droewors.unit(2)).toBe("20 g");
     expect(foods.droewors.grams).toBe(10);
   });
+  it("stands all three drinks beside the box", () => {
+    const box = add(add(add({}, "water250")!, "water500")!, "fruitJuice")!;
+    for (const p of layout(box)) expect(p.x - (foods[p.id].size[0] * p.scale) / 2).toBeGreaterThan(BOX.w);
+  });
+  it("counts juice sugar as added sugar, and whole fruit sugar not", () => {
+    expect(read({ fruitJuice: 1 }, five, "addedSugar").amount).toBeCloseTo(20.2);
+    expect(read({ fruitJuice: 1 }, five, "addedSugar").state).toBe("over");
+    expect(read({ apple: 1 }, five, "addedSugar").amount).toBe(0);
+  });
   it("adds and takes out by the tap", () => {
     expect(add({}, "grapes")).toEqual({ grapes: 5 });
     expect(remove({ grapes: 5 }, "grapes")).toEqual({});
@@ -99,6 +108,7 @@ describe("week ideas", () => {
       const box = ideaBox(idea, bandOf(child.age));
       expect(cleanBox(box)).toEqual(box);
       expect(withRules(box, { age: 4, nutFree: true })).toEqual(box);
+      expect(Boolean(box.water250 || box.water500)).toBe(true);
       expect(coloursIn(box).length).toBeGreaterThanOrEqual(3);
       expect(readings(box, child).filter((r) => r.state === "over").map((r) => `${r.id} at ${child.age} ${child.sex}`)).toEqual([]);
       expect(read(box, child, "protein").state).toBe("good");
@@ -112,6 +122,7 @@ describe("the check", () => {
       for (const idea of ideas) {
         const box = ideaBox(idea, bandOf(child.age));
         for (const { id, helps } of suggestAdditions(box, child, true)) {
+          expect(foods[id].section).not.toBe("drink");
           expect(allowed(id, { age: child.age, nutFree: true })).toBe(true);
           expect(helps.length).toBeGreaterThan(0);
           expect(readings(add(box, id)!, child).some((r) => r.state === "over")).toBe(false);

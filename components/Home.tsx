@@ -69,7 +69,7 @@ export function Home() {
           <p className="lead">They fill the box, you see how it compares with what their age needs. Start from one of five ideas or make your own.</p>
           <Link className="button" href="/lunchbox">Build a lunchbox</Link>
         </div>
-        <Lunchbox box={ideaBox(ideas[1], 0)} label="A lunchbox filled with meatballs, fruit, veg, rice crackers, yoghurt and cheese" />
+        <Lunchbox box={ideaBox(ideas[1], 0)} label="A lunchbox filled with meatballs, fruit, veg, crackers and yoghurt, with a bottle of water" />
       </section>
 
       <section className="milk">
