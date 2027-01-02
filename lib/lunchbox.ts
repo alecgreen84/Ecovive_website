@@ -92,11 +92,11 @@ export const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 /** Amounts are for ages 4 to 8, 9 to 13 and 14 to 18. */
 export interface Idea { name: string; items: Partial<Record<FoodId, [number, number, number]>> }
 export const ideas: Idea[] = [
-  { name: "Egg and cheese", items: { eggs: [1, 2, 2], cheese: [1, 1, 1], carrots: [1, 1, 1], cucumber: [1, 1, 1], cherryTomatoes: [2, 3, 3], strawberries: [4, 5, 5], riceCracker: [3, 4, 5], yoghurt: [1, 1, 1] } },
-  { name: "Meatball bites", items: { beefBalls: [2, 2, 3], cheese: [0, 1, 1], cucumber: [1, 1, 1], carrots: [1, 1, 1], cherryTomatoes: [2, 3, 3], grapes: [10, 10, 10], blueberries: [8, 8, 8], riceCracker: [2, 3, 3], yoghurt: [1, 1, 1] } },
-  { name: "Ham and apple", items: { ham: [1, 1, 1], eggs: [1, 1, 2], cheese: [0, 1, 1], carrots: [1, 1, 1], cucumber: [1, 1, 1], cherryTomatoes: [2, 3, 3], apple: [1, 1, 1], strawberries: [2, 3, 3], riceCracker: [2, 2, 3], proteinBrownie: [0, 1, 1], yoghurt: [1, 1, 1] } },
-  { name: "Chicken and banana", items: { chickenBalls: [2, 3, 4], cheese: [0, 1, 1], cucumber: [1, 1, 1], carrots: [1, 1, 1], banana: [1, 1, 1], strawberries: [2, 3, 3], riceCracker: [0, 1, 2], proteinBrownie: [1, 1, 1], yoghurt: [1, 1, 1] } },
-  { name: "Friday mini pie", items: { pie: [1, 1, 1], eggs: [0, 0, 1], cheese: [1, 1, 1], carrots: [1, 1, 1], cherryTomatoes: [3, 4, 4], strawberries: [3, 4, 4], blueberries: [16, 16, 16], riceCracker: [1, 1, 1], proteinBrownie: [0, 1, 1], yoghurt: [1, 1, 1] } },
+  { name: "Egg and cheese", items: { eggs: [1, 2, 2], cheese: [1, 1, 1], carrots: [1, 1, 1], cucumber: [1, 1, 1], cherryTomatoes: [2, 3, 3], strawberries: [4, 5, 5], wholeGrainCracker: [3, 4, 4], yoghurt: [1, 1, 1] } },
+  { name: "Meatball bites", items: { beefBalls: [2, 2, 3], cheese: [0, 1, 1], cucumber: [1, 1, 1], carrots: [1, 1, 1], cherryTomatoes: [2, 3, 3], grapes: [10, 10, 10], blueberries: [8, 8, 8], wholeGrainCracker: [3, 4, 4], yoghurt: [1, 1, 1] } },
+  { name: "Ham and apple", items: { ham: [1, 1, 1], eggs: [1, 1, 2], cheese: [0, 1, 1], carrots: [1, 1, 1], cucumber: [1, 1, 1], cherryTomatoes: [2, 3, 3], apple: [1, 1, 1], strawberries: [2, 3, 3], wholeGrainCracker: [2, 2, 3], proteinBrownie: [0, 1, 1], yoghurt: [1, 1, 1] } },
+  { name: "Chicken and banana", items: { chickenBalls: [2, 3, 4], cheese: [0, 1, 1], cucumber: [1, 1, 1], carrots: [1, 1, 1], banana: [1, 1, 1], strawberries: [2, 3, 3], wholeGrainCracker: [0, 1, 2], proteinBrownie: [1, 1, 1], yoghurt: [1, 1, 1] } },
+  { name: "Friday mini pie", items: { pie: [1, 1, 1], eggs: [0, 0, 1], cheese: [1, 1, 1], carrots: [1, 1, 1], cherryTomatoes: [3, 4, 4], strawberries: [3, 4, 4], blueberries: [16, 16, 16], wholeGrainCracker: [2, 2, 2], proteinBrownie: [0, 1, 1], yoghurt: [1, 1, 1] } },
 ];
 
 export const ideaBox = (idea: Idea, band: Band): Box =>
